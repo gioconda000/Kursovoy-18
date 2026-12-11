@@ -1,5 +1,6 @@
 #include "input.h"
 #include "analysis.h"
+#include "stats.h"
 #ifdef _WIN32
 #include <windows.h>
 #endif
@@ -58,6 +59,7 @@ int main(int argc,char **argv) {
         }
         analyze(&series,(int)k,&result);
         report(&series,&result,(int)k);
+        statistics(&series,&result);
     } while (argc==1);
     return 0;
 }
